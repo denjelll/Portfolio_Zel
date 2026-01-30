@@ -14,7 +14,7 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     emailjs
       .sendForm("gmail_zel", "zel_template", formRef.current)
       .then((result) => {
@@ -107,7 +107,9 @@ function App() {
                 ut voluptatum eveniet doloremque autem excepturi eaque, sit
                 laboriosam voluptatem nisi delectus.
               </p>
-              <a href="#">Download CV</a>
+              <a href="/CV.pdf" download="Denzel_CV.pdf">
+                Download CV
+              </a>
             </div>
           </div>
         </div>
@@ -181,7 +183,7 @@ function App() {
               <div className="bars">
                 <div className="info">
                   <span>PHP</span>
-                  <span>50%</span>
+                  <span>90%</span>
                 </div>
                 <div className="line php"></div>
               </div>
@@ -205,8 +207,8 @@ function App() {
             {[1, 2, 3, 4, 5].map((i) => (
               <div className="card" key={i}>
                 <div className="box">
-                  <img src={`/images/profile-${i}.jpeg`} alt={`Team ${i}`} />
-                  <div className="text">Someone name</div>
+                  <img src={`/images/profile-${i}.jpeg`} alt={`Project ${i}`} />
+                  <div className="text">Project name</div>
                   <p>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   </p>
@@ -257,14 +259,29 @@ function App() {
               <form ref={formRef} onSubmit={handleSubmit}>
                 <div className="fields">
                   <div className="field name">
-                    <input type="text" name="user_name" placeholder="Name" required />
+                    <input
+                      type="text"
+                      name="user_name"
+                      placeholder="Name"
+                      required
+                    />
                   </div>
                   <div className="field email">
-                    <input type="email" name="user_email" placeholder="Email" required />
+                    <input
+                      type="email"
+                      name="user_email"
+                      placeholder="Email"
+                      required
+                    />
                   </div>
                 </div>
                 <div className="field">
-                  <input type="text" name="subject" placeholder="Subject" required />
+                  <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    required
+                  />
                 </div>
                 <div className="field textarea">
                   <textarea
@@ -286,8 +303,8 @@ function App() {
 
       <footer>
         <span>
-          Created By <a>Zel</a> |{" "}
-          <span className="far fa-copyright"></span> 2026 All rights reserved.
+          Created By <a>Zel</a> | <span className="far fa-copyright"></span>{" "}
+          2026 All rights reserved.
         </span>
       </footer>
     </>
