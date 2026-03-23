@@ -36,7 +36,11 @@ export const initPortfolioScript = () => {
 
     // typing text animation script
     new window.Typed(".typing", {
-      strings: ["Junior Fullstack Developer", "Backend Developer", "Frontend Developer"],
+      strings: [
+        "Junior Fullstack Developer",
+        "Backend Developer",
+        "Frontend Developer",
+      ],
       typeSpeed: 100,
       backSpeed: 60,
       loop: true,
@@ -44,7 +48,11 @@ export const initPortfolioScript = () => {
     });
 
     new window.Typed(".typing-2", {
-      strings: ["Junior Fullstack Developer", "Backend Developer", "Frontend Developer"],
+      strings: [
+        "Junior Fullstack Developer",
+        "Backend Developer",
+        "Frontend Developer",
+      ],
       typeSpeed: 100,
       backSpeed: 60,
       loop: true,
