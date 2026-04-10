@@ -5,7 +5,7 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
     <nav className={`navbar ${isSticky ? "sticky" : ""}`}>
       <div className="max-width">
         <div className="logo">
-          <a href="#">
+          <a href="#home">
             Portfo<span>lio.</span>
           </a>
         </div>
