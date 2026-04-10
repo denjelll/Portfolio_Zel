@@ -1,6 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 function Navbar({ isSticky, menuActive, setMenuActive }) {
+  useEffect(() => {
+    if (menuActive) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [menuActive]);
+
   return (
     <nav className={`navbar ${isSticky ? "sticky" : ""}`}>
       <div className="max-width">

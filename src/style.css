@@ -174,6 +174,7 @@ section .title::after {
 .navbar.sticky {
   padding: 15px 0;
   background: rgba(17, 17, 17, 0.85); /* Dark elegant glassmorphism */
+  -webkit-backdrop-filter: blur(15px); /* Safari support */
   backdrop-filter: blur(15px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -225,7 +226,7 @@ section .title::after {
   color: var(--secondary-color);
 }
 .navbar .menu li a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -5px;
   left: 0;
@@ -267,20 +268,26 @@ section .title::after {
   pointer-events: none;
   transition: all 0.3s ease;
 }
-@keyframes bounceUp {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
 .scroll-up-btn.show {
   bottom: 30px;
   opacity: 1;
   pointer-events: auto;
-  animation: bounceUp 2s infinite ease-in-out;
+  animation: show-scroll-up 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes show-scroll-up {
+  0% {
+    transform: translateY(20px) scale(0.9);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 .scroll-up-btn:hover {
   filter: brightness(90%);
@@ -428,7 +435,12 @@ section .title::after {
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   transform: skewX(-25deg);
   transition: all 0.6s ease;
   z-index: -1;
@@ -440,6 +452,13 @@ section .title::after {
   color: var(--primary-color);
   transform: translateY(-3px); /* Hover float effect */
   box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2); /* Glowing shadow */
+}
+/* Tactile Click Effect */
+.cta-button:active,
+.contact .right form .button-area button:active,
+.home .home-content a[href="#contact"]:active {
+  transform: scale(0.96) translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 123, 255, 0.2);
 }
 .cta-button:hover::after,
 .home .home-content a:hover::after,
@@ -526,9 +545,15 @@ section .title::after {
 
 /* CV Button Attention Pulse */
 @keyframes pulseAttention {
-  0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.5); }
-  70% { box-shadow: 0 0 0 15px rgba(0, 123, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(0, 123, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+  }
 }
 .about .about-content .right .cta-button {
   animation: pulseAttention 2s infinite;
@@ -608,8 +633,10 @@ section .title::after {
 }
 .services .serv-content .card:hover {
   transform: translateY(-10px);
-  border-color: rgba(0, 123, 255, 0.5);
-  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+  border-color: var(--secondary-color);
+  box-shadow:
+    0 10px 30px rgba(0, 212, 255, 0.15),
+    inset 0 0 20px rgba(0, 212, 255, 0.05);
 }
 .services .serv-content .card:hover::before {
   left: 200%;
@@ -701,6 +728,9 @@ section .title::after {
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
   border-color: var(--primary-color);
+}
+.skills .skills-content .right .skill-chip:hover i {
+  text-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
 }
 
 /* teams section styling */
@@ -828,7 +858,7 @@ section .title::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 10000;
   padding: 20px;
   opacity: 0;
   animation: fadeIn 0.3s forwards;
@@ -837,6 +867,7 @@ section .title::after {
 .project-modal-content {
   background: rgba(25, 25, 25, 0.85);
   color: var(--text-light);
+  -webkit-backdrop-filter: blur(20px); /* Safari support */
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
@@ -1076,7 +1107,8 @@ section .title::after {
 .contact .right form .textarea textarea:focus {
   border-color: var(--primary-color);
   background: #fff;
-  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.15);
+  transform: translateY(-2px);
 }
 .contact .right form .textarea textarea {
   padding-top: 10px;
@@ -1142,10 +1174,17 @@ footer span a:hover {
 @media (max-width: 947px) {
   .menu-btn {
     display: block;
-    z-index: 999;
+    z-index: 10000;
+    position: relative;
+  }
+  .menu-btn i {
+    transition: transform 0.3s ease;
   }
   .menu-btn i.active:before {
     content: "\f00d";
+  }
+  .menu-btn i.active {
+    transform: rotate(90deg);
   }
   .navbar .menu {
     position: fixed;
@@ -1153,21 +1192,66 @@ footer span a:hover {
     width: 100%;
     left: -100%;
     top: 0;
-    background: var(--dark-bg);
-    text-align: center;
-    padding-top: 80px;
-    transition: all 0.3s ease;
+    background: rgba(10, 15, 25, 0.98);
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 9999;
   }
   .navbar .menu.active {
     left: 0;
   }
   .navbar .menu li {
-    display: block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    width: 100%;
   }
+  /* Staggered entrance animation for menu items */
+  .navbar .menu.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .navbar .menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .navbar .menu.active li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .navbar .menu.active li:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .navbar .menu.active li:nth-child(4) {
+    transition-delay: 0.25s;
+  }
+  .navbar .menu.active li:nth-child(5) {
+    transition-delay: 0.3s;
+  }
+  .navbar .menu.active li:nth-child(6) {
+    transition-delay: 0.35s;
+  }
+
   .navbar .menu li a {
-    display: inline-block;
-    margin: 20px 0;
-    font-size: 25px;
+    display: block;
+    margin: 8px 40px;
+    padding: 15px 0;
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .navbar .menu li a::after {
+    display: none; /* Sembunyikan garis bawah versi desktop */
+  }
+  .navbar .menu li a:hover {
+    color: var(--secondary-color);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+    letter-spacing: 3px;
   }
   .home .home-content .text-2 {
     font-size: 70px;
@@ -1175,6 +1259,12 @@ footer span a:hover {
   .home .home-content .text-3 {
     font-size: 35px;
   }
+
+  /* Fix untuk isu lag & extreme zoom background di iOS Safari mobile */
+  .home {
+    background-attachment: scroll;
+  }
+
   .home .home-content a {
     font-size: 23px;
     padding: 10px 30px;
@@ -1192,10 +1282,20 @@ footer span a:hover {
   }
   .about .about-content .right {
     flex: 100%;
+    text-align: center;
+  }
+  .about .about-content .right p {
+    text-align: center;
+  }
+  .about .about-content .right .about-stats {
+    justify-content: center;
+  }
+  .services .serv-content {
+    justify-content: center;
+    gap: 20px;
   }
   .services .serv-content .card {
     width: calc(50% - 10px);
-    margin-bottom: 20px;
   }
   .skills .skills-content .column,
   .contact .contact-content .column {
@@ -1224,11 +1324,22 @@ footer span a:hover {
 
 @media (max-width: 500px) {
   .home .home-content .text-2 {
-    font-size: 50px;
+    font-size: 38px; /* Diperkecil sedikit agar nama panjang tidak terpotong/overflow */
   }
   .home .home-content .text-3 {
     font-size: 27px;
   }
+
+  /* Mencegah gambar & efek glow keluar batas layar di HP berlayar kecil (ex: iPhone SE) */
+  .about .about-content .left .profile-pic {
+    width: 260px;
+    height: 260px;
+  }
+  .about .about-content .left::before {
+    width: 250px;
+    height: 250px;
+  }
+
   .about .about-content .right .text,
   .skills .skills-content .left .text {
     font-size: 19px;
@@ -1253,15 +1364,8 @@ footer span a:hover {
   }
 
   /* Penyesuaian About Stats untuk layar HP */
-  .about .about-content .right {
-    text-align: center;
-  }
-  .about .about-content .right p {
-    text-align: center;
-  }
   .about .about-content .right .about-stats {
     gap: 15px;
-    justify-content: center;
   }
   .about .about-content .right .stat-number {
     font-size: 28px; /* Dikecilkan sedikit untuk HP */
@@ -1297,7 +1401,8 @@ footer span a:hover {
   .contact .contact-content .left .icons {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    text-align: left;
   }
   .contact .contact-content .row {
     width: fit-content;

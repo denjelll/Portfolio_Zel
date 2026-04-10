@@ -31,7 +31,7 @@ function App() {
   return (
     <>
       <div
-        className={`scroll-up-btn ${showScrollUp ? "show" : ""}`}
+        className={`scroll-up-btn ${showScrollUp && !menuActive ? "show" : ""}`}
         onClick={scrollToTop}
       >
         <i className="fas fa-angle-up"></i>
