@@ -50,6 +50,32 @@ function About() {
               modules. I thrive on turning intricate business requirements into
               efficient, clean-coded software that solves real-world challenges.
             </p>
+            <div className="about-stats">
+              <div className="stat-item">
+                <span className="stat-number">2+</span>
+                <span className="stat-text">
+                  Years of
+                  <br />
+                  Experience
+                </span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">5+</span>
+                <span className="stat-text">
+                  Projects
+                  <br />
+                  Completed
+                </span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">10+</span>
+                <span className="stat-text">
+                  Tech
+                  <br />
+                  Technologies
+                </span>
+              </div>
+            </div>
             <a href="/CV.pdf" download="Denzel_CV.pdf" className="cta-button">
               Download CV
             </a>

@@ -52,13 +52,6 @@ function Contact() {
                 </div>
               </div>
               <div className="row">
-                <i className="fas fa-map-marker-alt"></i>
-                <div className="info">
-                  <div className="head">Address</div>
-                  <div className="sub-title">Tangerang Regency</div>
-                </div>
-              </div>
-              <div className="row">
                 <i className="fas fa-envelope"></i>
                 <div className="info">
                   <div className="head">Email</div>

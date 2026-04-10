@@ -2,16 +2,27 @@ import React from "react";
 
 const skillsData = {
   "Languages & Databases": [
-    "Python",
-    "JavaScript (ES6+)",
-    "PHP",
-    "HTML5",
-    "CSS3",
-    "MySQL",
-    "PostgreSQL",
+    { name: "Python", icon: "fab fa-python" },
+    { name: "JavaScript (ES6+)", icon: "fab fa-js" },
+    { name: "PHP", icon: "fab fa-php" },
+    { name: "HTML5", icon: "fab fa-html5" },
+    { name: "CSS3", icon: "fab fa-css3-alt" },
+    { name: "MySQL", icon: "fas fa-database" },
+    { name: "PostgreSQL", icon: "fas fa-database" },
   ],
-  "Frameworks & Libraries": ["React", "Node.js", "TailwindCSS"],
-  "Tools & Platforms": ["Git", "GitHub", "Vite", "Figma", "Postman"],
+  "Frameworks & Libraries": [
+    { name: "React", icon: "fab fa-react" },
+    { name: "Node.js", icon: "fab fa-node-js" },
+    { name: "Laravel", icon: "fab fa-laravel" },
+    { name: "TailwindCSS", icon: "fas fa-wind" },
+  ],
+  "Tools & Platforms": [
+    { name: "Git", icon: "fab fa-git-alt" },
+    { name: "GitHub", icon: "fab fa-github" },
+    { name: "Vite", icon: "fas fa-bolt" },
+    { name: "Figma", icon: "fab fa-figma" },
+    { name: "Postman", icon: "fas fa-paper-plane" },
+  ],
 };
 
 function Skills() {
@@ -37,8 +48,9 @@ function Skills() {
                 <h3>{category}</h3>
                 <div className="skills-list">
                   {skills.map((skill) => (
-                    <div className="skill-chip" key={skill}>
-                      {skill}
+                    <div className="skill-chip" key={skill.name}>
+                      <i className={skill.icon}></i>
+                      {skill.name}
                     </div>
                   ))}
                 </div>
