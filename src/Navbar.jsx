@@ -3,16 +3,22 @@ import React, { useEffect } from "react";
 function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
   useEffect(() => {
     if (menuActive) {
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
+      // Get current scroll position before locking the body
+      const scrollY = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.top = `-${scrollY}px`;
+
+      // Return a cleanup function that will run when menuActive becomes false
+      return () => {
+        document.body.style.position = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.top = "";
+        window.scrollTo(0, scrollY);
+      };
     }
-    return () => {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    };
   }, [menuActive]);
 
   return (
