@@ -8,6 +8,7 @@ import Skills from "./Skills.jsx";
 import Projects from "./Projects.jsx";
 import Contact from "./Contact.jsx";
 import Footer from "./Footer.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [isSticky, setIsSticky] = useState(false);
@@ -49,6 +50,7 @@ function App() {
       <Projects />
       <Contact />
       <Footer />
+      <Analytics />
     </>
   );
 }
