@@ -19,20 +19,21 @@ function Services() {
           <div className="card">
             <div className="box">
               <i className="fas fa-server"></i>
-              <div className="text">Backend & API Design</div>
+              <div className="text">Backend & ERP Solutions</div>
               <p>
-                Creating secure, optimized, and robust RESTful APIs with
-                efficient database management using modern frameworks.
+                Creating secure RESTful APIs, optimizing databases, and
+                developing custom ERP modules (Odoo) to automate business
+                workflows.
               </p>
             </div>
           </div>
           <div className="card">
             <div className="box">
               <i className="fas fa-mobile-alt"></i>
-              <div className="text">UI/UX Implementation</div>
+              <div className="text">Mobile App & UI/UX</div>
               <p>
-                Translating design mockups into pixel-perfect, interactive, and
-                accessible user interfaces for better user experiences.
+                Designing intuitive user experiences (Figma) and developing
+                robust native mobile applications (Android/Kotlin).
               </p>
             </div>
           </div>

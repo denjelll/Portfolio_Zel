@@ -5,11 +5,13 @@ function About() {
   const typingRef = useRef(null);
 
   useEffect(() => {
+    if (!window.Typed) return;
+
     const typedOptions = {
       strings: [
         "Fullstack Web Developer",
         "Software Engineer",
-        "Tech and ERP Enthusiast",
+        "ERP Solutions Developer",
       ],
       typeSpeed: 80,
       backSpeed: 50,
@@ -29,7 +31,12 @@ function About() {
         <h2 className="title">About Me</h2>
         <div className="about-content">
           <div className="column left">
-            <img src={profilePic} alt="Profile" className="profile-pic" />
+            <img
+              src={profilePic}
+              alt="Profile"
+              className="profile-pic"
+              loading="lazy"
+            />
           </div>
           <div className="column right">
             <div className="text">
@@ -44,11 +51,13 @@ function About() {
               Development and ERP systems.
               <br />
               <br />
-              With a solid technical foundation in Python and PHP (Laravel), I
-              have a proven track record of developing functional
-              applications—from credit analysis tools to automated enterprise
-              modules. I thrive on turning intricate business requirements into
-              efficient, clean-coded software that solves real-world challenges.
+              With a versatile technical foundation spanning Python, PHP
+              (Laravel), and Mobile Development (Kotlin), I have a proven track
+              record of developing impactful applications—from native mobile
+              financial tools to automated enterprise ERP modules. Currently
+              honing my skills as an Odoo Technical Intern, I thrive on turning
+              intricate business requirements into efficient, clean-coded
+              software that solves real-world challenges.
             </p>
             <div className="about-stats">
               <div className="stat-item">
@@ -60,7 +69,7 @@ function About() {
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">5+</span>
+                <span className="stat-number">6+</span>
                 <span className="stat-text">
                   Projects
                   <br />
@@ -70,13 +79,14 @@ function About() {
               <div className="stat-item">
                 <span className="stat-number">10+</span>
                 <span className="stat-text">
-                  Tech
-                  <br />
                   Technologies
+                  <br />
+                  Mastered
                 </span>
               </div>
             </div>
             <a href="/CV.pdf" download="Denzel_CV.pdf" className="cta-button">
+              <i className="fas fa-download" style={{ marginRight: "8px" }}></i>{" "}
               Download CV
             </a>
           </div>

@@ -1,17 +1,17 @@
 import React, { useEffect } from "react";
 
-function Navbar({ isSticky, menuActive, setMenuActive }) {
+function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
   useEffect(() => {
     if (menuActive) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "auto";
-      document.documentElement.style.overflow = "auto";
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "auto";
-      document.documentElement.style.overflow = "auto";
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [menuActive]);
 
@@ -27,7 +27,7 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           <li>
             <a
               href="#home"
-              className="menu-btn"
+              className={activeSection === "home" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               Home
@@ -36,7 +36,7 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           <li>
             <a
               href="#about"
-              className="menu-btn"
+              className={activeSection === "about" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               About
@@ -45,7 +45,7 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           <li>
             <a
               href="#services"
-              className="menu-btn"
+              className={activeSection === "services" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               Services
@@ -54,7 +54,7 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           <li>
             <a
               href="#skills"
-              className="menu-btn"
+              className={activeSection === "skills" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               Skills
@@ -62,8 +62,17 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           </li>
           <li>
             <a
+              href="#experience"
+              className={activeSection === "experience" ? "active-link" : ""}
+              onClick={() => setMenuActive(false)}
+            >
+              Experience
+            </a>
+          </li>
+          <li>
+            <a
               href="#projects"
-              className="menu-btn"
+              className={activeSection === "projects" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               Projects
@@ -72,14 +81,19 @@ function Navbar({ isSticky, menuActive, setMenuActive }) {
           <li>
             <a
               href="#contact"
-              className="menu-btn"
+              className={activeSection === "contact" ? "active-link" : ""}
               onClick={() => setMenuActive(false)}
             >
               Contact
             </a>
           </li>
         </ul>
-        <div className="menu-btn" onClick={() => setMenuActive(!menuActive)}>
+        <div
+          className="menu-btn"
+          onClick={() => setMenuActive(!menuActive)}
+          role="button"
+          aria-label="Toggle menu"
+        >
           <i className={`fas ${menuActive ? "fa-times" : "fa-bars"}`}></i>
         </div>
       </div>

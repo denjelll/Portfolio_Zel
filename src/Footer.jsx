@@ -6,11 +6,13 @@ function Footer() {
   return (
     <footer>
       <div className="footer-content">
+        <h3 className="footer-quote">Ready to build something amazing?</h3>
         <div className="footer-socials">
           <a
             href="https://github.com/denjelll"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub Profile"
           >
             <i className="fab fa-github"></i>
           </a>
@@ -18,6 +20,7 @@ function Footer() {
             href="https://www.linkedin.com/in/denzel-lumenon-b0056a28a/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn Profile"
           >
             <i className="fab fa-linkedin-in"></i>
           </a>
@@ -25,6 +28,7 @@ function Footer() {
             href="https://www.instagram.com/denzellumenon/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Instagram Profile"
           >
             <i className="fab fa-instagram"></i>
           </a>

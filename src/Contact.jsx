@@ -4,10 +4,12 @@ import emailjs from "@emailjs/browser";
 function Contact() {
   const formRef = useRef();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus(null);
 
     emailjs
       .sendForm(
@@ -17,11 +19,14 @@ function Contact() {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       .then(() => {
-        alert("Message sent successfully!");
+        setSubmitStatus("success");
         formRef.current.reset();
+        setTimeout(() => setSubmitStatus(null), 5000);
       })
       .catch((error) => {
-        alert("Failed to send message: " + error.text);
+        console.error("EmailJS Error:", error);
+        setSubmitStatus("error");
+        setTimeout(() => setSubmitStatus(null), 5000);
       })
       .finally(() => {
         setIsSubmitting(false);
@@ -36,9 +41,9 @@ function Contact() {
           <div className="column left">
             <div className="text">Get in Touch</div>
             <p>
-              Have a project in mind or looking for a developer to join your
-              team? I'd love to hear from you! Drop me a message and let's build
-              something great together.
+              Whether you need a scalable web application, a custom ERP module,
+              or a robust mobile app, I'm ready to bring your vision to life.
+              Let's connect and build something extraordinary!
             </p>
             <div className="icons">
               <div className="row">
@@ -52,7 +57,16 @@ function Contact() {
                 <i className="fas fa-envelope"></i>
                 <div className="info">
                   <div className="head">Email</div>
-                  <div className="sub-title">lumenondenzel@gmail.com</div>
+                  <a href="mailto:lumenondenzel@gmail.com" className="sub-title contact-link">
+                    lumenondenzel@gmail.com
+                  </a>
+                </div>
+              </div>
+              <div className="row">
+                <i className="fas fa-map-marker-alt"></i>
+                <div className="info">
+                  <div className="head">Location</div>
+                  <div className="sub-title">Tangerang, Indonesia</div>{" "}
                 </div>
               </div>
             </div>
@@ -66,6 +80,7 @@ function Contact() {
                     type="text"
                     name="user_name"
                     placeholder="Name"
+                    aria-label="Name"
                     required
                   />
                 </div>
@@ -74,6 +89,7 @@ function Contact() {
                     type="email"
                     name="user_email"
                     placeholder="Email"
+                    aria-label="Email"
                     required
                   />
                 </div>
@@ -83,6 +99,7 @@ function Contact() {
                   type="text"
                   name="subject"
                   placeholder="Subject"
+                  aria-label="Subject"
                   required
                 />
               </div>
@@ -92,6 +109,7 @@ function Contact() {
                   rows="10"
                   name="message"
                   placeholder="Message.."
+                  aria-label="Message"
                   required
                 ></textarea>
               </div>
@@ -104,10 +122,20 @@ function Contact() {
                     cursor: isSubmitting ? "not-allowed" : "pointer",
                   }}
                 >
-                  {/* Teks tombol berubah saat sedang memproses */}
                   {isSubmitting ? "Sending..." : "Send message"}
                 </button>
               </div>
+              
+              {submitStatus === "success" && (
+                <div className="submit-status success">
+                  <i className="fas fa-check-circle"></i> Message sent successfully! I'll reply ASAP.
+                </div>
+              )}
+              {submitStatus === "error" && (
+                <div className="submit-status error">
+                  <i className="fas fa-exclamation-circle"></i> Failed to send message. Please try again.
+                </div>
+              )}
             </form>
           </div>
         </div>

@@ -4,11 +4,13 @@ function Hero() {
   const typingRef = useRef(null);
 
   useEffect(() => {
+    if (!window.Typed) return;
+
     const typedOptions = {
       strings: [
         "Fullstack Web Developer",
         "Software Engineer",
-        "Tech and ERP Enthusiast",
+        "ERP Solutions Developer",
       ],
       typeSpeed: 80,
       backSpeed: 50,
@@ -37,6 +39,7 @@ function Hero() {
               href="https://github.com/denjelll"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub Profile"
             >
               <i className="fab fa-github"></i>
             </a>
@@ -44,6 +47,7 @@ function Hero() {
               href="https://www.linkedin.com/in/denzel-lumenon-b0056a28a/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
             >
               <i className="fab fa-linkedin-in"></i>
             </a>
@@ -51,12 +55,19 @@ function Hero() {
               href="https://www.instagram.com/denzellumenon/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram Profile"
             >
               <i className="fab fa-instagram"></i>
             </a>
           </div>
 
-          <a href="#contact">Hire me</a>
+          <a href="#contact" className="pulse-cta">
+            Let's Collaborate{" "}
+            <i
+              className="fas fa-arrow-right"
+              style={{ marginLeft: "8px", fontSize: "18px" }}
+            ></i>
+          </a>
         </div>
       </div>
     </section>

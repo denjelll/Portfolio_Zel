@@ -3,12 +3,21 @@ import React, { useEffect } from "react";
 function ProjectModal({ project, onClose }) {
   useEffect(() => {
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden"; /* Kunci scroll untuk iPad/iOS */
-    return () => {
-      document.body.style.overflow = "auto";
-      document.documentElement.style.overflow = "auto";
+    document.documentElement.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
     };
-  }, []);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
 
   if (!project) return null;
 
@@ -19,18 +28,23 @@ function ProjectModal({ project, onClose }) {
   return (
     <div className="project-modal-overlay" onClick={onClose}>
       <div className="project-modal-content" onClick={handleContentClick}>
-        <button className="project-modal-close" onClick={onClose}>
-          &times;
+        <button
+          className="project-modal-close"
+          onClick={onClose}
+          aria-label="Close modal"
+        >
+          <i className="fas fa-times"></i>
         </button>
         <div className="project-modal-body">
           <div className="modal-column-left">
             <img
               src={project.imageUrl}
               alt={project.title}
-              className="project-modal-image"
+              className={`project-modal-image ${project.isTransparentImage ? "transparent-bg" : ""}`}
             />
           </div>
           <div className="modal-column-right">
+            <span className="modal-category">{project.category}</span>
             <h2>{project.title}</h2>
             <div className="project-modal-tags">
               {project.tags.map((tag) => (
@@ -61,6 +75,26 @@ function ProjectModal({ project, onClose }) {
                   className="modal-button"
                 >
                   <i className="fab fa-github"></i> GitHub Repo
+                </a>
+              )}
+              {project.figmaUrl && (
+                <a
+                  href={project.figmaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="modal-button"
+                >
+                  <i className="fab fa-figma"></i> View Figma
+                </a>
+              )}
+              {project.itchUrl && (
+                <a
+                  href={project.itchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="modal-button"
+                >
+                  <i className="fab fa-itch-io"></i> Play on Itch.io
                 </a>
               )}
             </div>
