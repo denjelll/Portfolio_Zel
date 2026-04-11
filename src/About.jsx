@@ -26,7 +26,7 @@ function About() {
   return (
     <section className="about" id="about">
       <div className="max-width">
-        <h2 className="title">About me</h2>
+        <h2 className="title">About Me</h2>
         <div className="about-content">
           <div className="column left">
             <img src={profilePic} alt="Profile" className="profile-pic" />
