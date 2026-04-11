@@ -363,6 +363,8 @@ section .title::after {
   /* Gradient Text Effect */
   background: linear-gradient(to right, #ffffff, var(--secondary-color));
   -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .home .home-content .text-3 {
@@ -867,7 +869,7 @@ section .title::after {
 .project-modal-content {
   background: rgba(25, 25, 25, 0.85);
   color: var(--text-light);
-  -webkit-backdrop-filter: blur(20px); /* Safari support */
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
@@ -883,7 +885,6 @@ section .title::after {
   animation: scaleUp 0.3s 0.1s forwards;
 }
 
-/* Custom Scrollbar khusus untuk di dalam Modal */
 .project-modal-content::-webkit-scrollbar {
   width: 8px;
 }
@@ -911,7 +912,7 @@ section .title::after {
 }
 
 .project-modal-close:hover {
-  color: #ff4757; /* Merah elegan untuk tombol close */
+  color: #ff4757;
   transform: rotate(90deg);
 }
 
@@ -1245,7 +1246,7 @@ footer span a:hover {
     transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   .navbar .menu li a::after {
-    display: none; /* Sembunyikan garis bawah versi desktop */
+    display: none;
   }
   .navbar .menu li a:hover {
     color: var(--secondary-color);
@@ -1260,7 +1261,6 @@ footer span a:hover {
     font-size: 35px;
   }
 
-  /* Fix untuk isu lag & extreme zoom background di iOS Safari mobile */
   .home {
     background-attachment: scroll;
   }
@@ -1324,13 +1324,13 @@ footer span a:hover {
 
 @media (max-width: 500px) {
   .home .home-content .text-2 {
-    font-size: 38px; /* Diperkecil sedikit agar nama panjang tidak terpotong/overflow */
+    font-size: 38px;
   }
   .home .home-content .text-3 {
     font-size: 27px;
+    min-height: 70px;
   }
 
-  /* Mencegah gambar & efek glow keluar batas layar di HP berlayar kecil (ex: iPhone SE) */
   .about .about-content .left .profile-pic {
     width: 260px;
     height: 260px;
@@ -1363,20 +1363,22 @@ footer span a:hover {
     line-height: 38px;
   }
 
-  /* Penyesuaian About Stats untuk layar HP */
   .about .about-content .right .about-stats {
     gap: 15px;
   }
   .about .about-content .right .stat-number {
-    font-size: 28px; /* Dikecilkan sedikit untuk HP */
+    font-size: 28px;
   }
   .about .about-content .right .stat-text {
-    font-size: 12px; /* Dikecilkan sedikit untuk HP */
+    font-size: 12px;
   }
 
-  /* Konsistensi Rata Tengah untuk Section Lainnya di HP */
   .home .home-content {
     text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .skills .skills-content .left {
@@ -1411,7 +1413,6 @@ footer span a:hover {
     justify-content: center;
   }
 
-  /* Penyesuaian Modal Project untuk HP */
   .project-modal-content {
     padding: 20px;
   }
