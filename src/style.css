@@ -1521,6 +1521,8 @@ section .title::after {
   font-size: 25px;
   color: var(--primary-color);
   transition: all 0.3s ease;
+  width: 30px;
+  text-align: center;
 }
 .contact .contact-content .row:hover i {
   transform: scale(1.2) rotate(-10deg);

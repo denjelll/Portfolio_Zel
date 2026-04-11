@@ -40,8 +40,13 @@ function About() {
           </div>
           <div className="column right">
             <div className="text">
-              I'm Denzel and I'm a{" "}
-              <span className="typing-2" ref={typingRef}></span>
+              <span>I'm Denzel and I'm a </span>
+              <span
+                className="typing-wrapper"
+                style={{ display: "inline-block" }}
+              >
+                <span className="typing-2" ref={typingRef}></span>
+              </span>
             </div>
             <p>
               Informatics student deeply passionate about building scalable,
