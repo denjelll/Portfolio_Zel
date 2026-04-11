@@ -3,8 +3,10 @@ import React, { useEffect } from "react";
 function ProjectModal({ project, onClose }) {
   useEffect(() => {
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden"; /* Kunci scroll untuk iPad/iOS */
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "auto";
+      document.documentElement.style.overflow = "auto";
     };
   }, []);
 
