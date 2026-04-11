@@ -55,7 +55,7 @@ function Projects() {
     <>
       <section className="projects" id="projects">
         <div className="max-width">
-          <h2 className="title">My projects</h2>
+          <h2 className="title">My Projects</h2>
           <Swiper
             modules={[Pagination, Autoplay]}
             spaceBetween={40}
