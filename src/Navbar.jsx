@@ -22,7 +22,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
   }, [menuActive]);
 
   return (
-    <nav className={`navbar ${isSticky ? "sticky" : ""}`}>
+    <nav className={`navbar ${isSticky || menuActive ? "sticky" : ""} ${menuActive ? "menu-open" : ""}`}>
       <div className="max-width">
         <div className="logo">
           <a href="#home">
@@ -100,7 +100,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
           role="button"
           aria-label="Toggle menu"
         >
-          <i className={`fas ${menuActive ? "fa-times" : "fa-bars"}`}></i>
+          <i key={menuActive ? "times" : "bars"} className={`fas ${menuActive ? "fa-times" : "fa-bars"}`}></i>
         </div>
       </div>
     </nav>
