@@ -27,13 +27,25 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
     setMenuActive((prev) => !prev);
   };
 
+  const handleNavClick = (e, targetId) => {
+    e.preventDefault();
+    setMenuActive(false);
+    setTimeout(() => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, null, `#${targetId}`);
+      }
+    }, 100);
+  };
+
   return (
     <nav
       className={`navbar ${isSticky || menuActive ? "sticky" : ""} ${menuActive ? "menu-open" : ""}`}
     >
       <div className="max-width">
         <div className="logo">
-          <a href="#home">
+          <a href="#home" onClick={(e) => handleNavClick(e, "home")}>
             Portfo<span>lio.</span>
           </a>
         </div>
@@ -45,7 +57,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#home"
               className={activeSection === "home" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "home")}
             >
               Home
             </a>
@@ -54,7 +66,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#about"
               className={activeSection === "about" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "about")}
             >
               About
             </a>
@@ -63,7 +75,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#services"
               className={activeSection === "services" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "services")}
             >
               Services
             </a>
@@ -72,7 +84,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#skills"
               className={activeSection === "skills" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "skills")}
             >
               Skills
             </a>
@@ -81,7 +93,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#experience"
               className={activeSection === "experience" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "experience")}
             >
               Experience
             </a>
@@ -90,7 +102,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#projects"
               className={activeSection === "projects" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "projects")}
             >
               Projects
             </a>
@@ -99,7 +111,7 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             <a
               href="#contact"
               className={activeSection === "contact" ? "active-link" : ""}
-              onClick={() => setMenuActive(false)}
+              onClick={(e) => handleNavClick(e, "contact")}
             >
               Contact
             </a>

@@ -20,6 +20,9 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
+      // Pause scroll spy when body is locked (Mobile Menu or Modal open)
+      if (document.body.style.position === "fixed") return;
+
       setIsSticky(window.scrollY > 20);
       setShowScrollUp(window.scrollY > 500);
 
