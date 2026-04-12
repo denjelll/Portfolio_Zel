@@ -263,10 +263,27 @@ section .title::after {
 
 /* menu btn styling */
 .menu-btn {
+  appearance: none;
+  border: none;
   color: var(--text-light);
   font-size: 23px;
   cursor: pointer;
   display: none;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+}
+.menu-btn:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 4px;
+}
+.menu-btn:hover {
+  transform: scale(1.03);
 }
 .scroll-up-btn {
   position: fixed;
@@ -1182,12 +1199,7 @@ section .title::after {
   bottom: -2px;
   left: -2px;
   right: -2px;
-  background: rgba(
-    0,
-    0,
-    0,
-    0.3
-  );
+  background: rgba(0, 0, 0, 0.3);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   display: flex;
@@ -1690,17 +1702,13 @@ footer span a:hover {
 @media (max-width: 947px) {
   .menu-btn {
     display: block;
-    z-index: 10000;
-    position: relative;
+    position: fixed;
+    top: calc(18px + env(safe-area-inset-top, 0px));
+    right: calc(20px + env(safe-area-inset-right, 0px));
+    z-index: 10001;
   }
   .menu-btn i {
     transition: transform 0.3s ease;
-  }
-  .menu-btn i.active:before {
-    content: "\f00d";
-  }
-  .menu-btn i.active {
-    transform: rotate(90deg);
   }
   .navbar .menu {
     position: fixed;
@@ -1716,8 +1724,10 @@ footer span a:hover {
     align-items: center;
     justify-content: center;
     transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    z-index: 9999;
-    overscroll-behavior: none;
+    z-index: 10000;
+    overscroll-behavior: contain;
+    overflow-y: auto;
+    padding-top: 80px;
   }
   .navbar .menu.active {
     left: 0;

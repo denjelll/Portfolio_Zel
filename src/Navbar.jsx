@@ -3,33 +3,44 @@ import React, { useEffect } from "react";
 function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
   useEffect(() => {
     if (menuActive) {
-      // Get current scroll position before locking the body
       const scrollY = window.scrollY;
       document.body.style.position = "fixed";
       document.body.style.left = "0";
       document.body.style.right = "0";
       document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
 
-      // Return a cleanup function that will run when menuActive becomes false
       return () => {
         document.body.style.position = "";
         document.body.style.left = "";
         document.body.style.right = "";
         document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
         window.scrollTo(0, scrollY);
       };
     }
   }, [menuActive]);
 
+  const handleToggleMenu = () => {
+    setMenuActive((prev) => !prev);
+  };
+
   return (
-    <nav className={`navbar ${isSticky || menuActive ? "sticky" : ""} ${menuActive ? "menu-open" : ""}`}>
+    <nav
+      className={`navbar ${isSticky || menuActive ? "sticky" : ""} ${menuActive ? "menu-open" : ""}`}
+    >
       <div className="max-width">
         <div className="logo">
           <a href="#home">
             Portfo<span>lio.</span>
           </a>
         </div>
-        <ul className={`menu ${menuActive ? "active" : ""}`}>
+        <ul
+          id="primary-navigation"
+          className={`menu ${menuActive ? "active" : ""}`}
+        >
           <li>
             <a
               href="#home"
@@ -94,14 +105,16 @@ function Navbar({ isSticky, menuActive, setMenuActive, activeSection }) {
             </a>
           </li>
         </ul>
-        <div
+        <button
+          type="button"
           className="menu-btn"
-          onClick={() => setMenuActive(!menuActive)}
-          role="button"
-          aria-label="Toggle menu"
+          onClick={handleToggleMenu}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuActive}
+          aria-controls="primary-navigation"
         >
-          <i key={menuActive ? "times" : "bars"} className={`fas ${menuActive ? "fa-times" : "fa-bars"}`}></i>
-        </div>
+          <i className={`fas ${menuActive ? "fa-times" : "fa-bars"}`}></i>
+        </button>
       </div>
     </nav>
   );

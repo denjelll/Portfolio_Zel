@@ -8,16 +8,24 @@ function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitStatus(null);
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.error(
+        "EmailJS configuration missing. Please set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY.",
+      );
+      setSubmitStatus("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+
     emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-      )
+      .sendForm(serviceId, templateId, formRef.current, publicKey)
       .then(() => {
         setSubmitStatus("success");
         formRef.current.reset();
@@ -57,7 +65,10 @@ function Contact() {
                 <i className="fas fa-envelope"></i>
                 <div className="info">
                   <div className="head">Email</div>
-                  <a href="mailto:lumenondenzel@gmail.com" className="sub-title contact-link">
+                  <a
+                    href="mailto:lumenondenzel@gmail.com"
+                    className="sub-title contact-link"
+                  >
                     lumenondenzel@gmail.com
                   </a>
                 </div>
@@ -125,15 +136,25 @@ function Contact() {
                   {isSubmitting ? "Sending..." : "Send message"}
                 </button>
               </div>
-              
+
               {submitStatus === "success" && (
-                <div className="submit-status success">
-                  <i className="fas fa-check-circle"></i> Message sent successfully! I'll reply ASAP.
+                <div
+                  className="submit-status success"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <i className="fas fa-check-circle"></i> Message sent
+                  successfully! I'll reply ASAP.
                 </div>
               )}
               {submitStatus === "error" && (
-                <div className="submit-status error">
-                  <i className="fas fa-exclamation-circle"></i> Failed to send message. Please try again.
+                <div
+                  className="submit-status error"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <i className="fas fa-exclamation-circle"></i> Failed to send
+                  message. Please try again.
                 </div>
               )}
             </form>

@@ -2,12 +2,13 @@ import React, { useEffect } from "react";
 
 function ProjectModal({ project, onClose }) {
   useEffect(() => {
-    // Get current scroll position before locking the body
     const scrollY = window.scrollY;
     document.body.style.position = "fixed";
     document.body.style.left = "0";
     document.body.style.right = "0";
     document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -16,12 +17,13 @@ function ProjectModal({ project, onClose }) {
     };
     window.addEventListener("keydown", handleKeyDown);
 
-    // Return a cleanup function to restore scroll position
     return () => {
       document.body.style.position = "";
       document.body.style.left = "";
       document.body.style.right = "";
       document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
       window.scrollTo(0, scrollY);
       window.removeEventListener("keydown", handleKeyDown);
     };
