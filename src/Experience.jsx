@@ -7,7 +7,7 @@ import freelanceLogo from "./assets/images/freelance.png";
 const experienceData = [
   {
     id: 1,
-    year: "Feb 2026 - Present",
+    year: "Feb 2026 - Aug 2026",
     role: "Odoo Technical Intern",
     company: "PT Xapiens Teknologi Indonesia",
     description:
